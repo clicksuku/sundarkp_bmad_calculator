@@ -1,7 +1,7 @@
 ---
 type: migration
 title: Migrate simpleMathcalc planning and tracking from v6 artifacts to the v7 initiative layout
-status: draft
+status: done
 created: 2026-12-28
 ---
 
@@ -124,15 +124,17 @@ The initiative contains one requirement per PRD requirement: `R1`–`R34` map to
 - `AGENTS.md` outside the output store currently links to the old planning and implementation paths (`AGENTS.md` lines 5 and 14–18). The migration guide says not to edit outside-store files during migration. Those references will be listed in the report for a follow-up refresh; after migration, they will need to point at the new initiative paths and describe the archived tracker accurately.
 - `_bmad-output/prompt.md` remains at its current path as requested.
 
-## Repository history prerequisite
+## Repository history
 
-The migration guide requires a commit of the current repository state before moving files and commits after its migration phases. The worktree is currently dirty: it contains the BMad setup changes, the new `AGENTS.md`, and the epic, experience, and tracker updates from this review. Approval of this plan includes committing that current state, excluding the migration backup; no commit or migration move has happened yet. If you want the existing changes committed separately or excluded, revise this plan before approval.
+The approved migration was committed in phases. The backup remains ignored and uncommitted.
 
-## Verification to record after approval
+## Verification results
 
-- Run the v7 `tickets.py status` command against `initiative-simplemathcalc/`; it must exit successfully and show seven epics and 38 backlog entries.
-- Compare each migrated story entry with the source story heading and acceptance criteria preserved in `archive-v6/`; record any omission or mismatch.
-- Verify all moved document files and imports exist, every live internal path resolves, and the `DESIGN.md` config override and active initiative resolve.
-- Check external path references in `AGENTS.md` and report them without modifying that file during migration.
-- Verify backup contents remain intact and uncommitted.
-- Keep this plan in `draft` if a required check fails; mark it `done` only after all applicable checks pass.
+- `tickets.py status` resolves the active initiative and reports seven epics and 38 planned story entries.
+- `tickets.py trace` reports `clean: true`, with no uncovered requirements, dangling coverage IDs, or coverage drift. NFR8 is parked as Phase II in the initiative.
+- All 38 migrated story entries preserve their source headings and acceptance criteria from `archive-v6/`.
+- Live initiative documents resolve through their updated relative paths. The active initiative and team `design_system` override resolve to the intended initiative and `DESIGN.md`.
+- The old path references in `epics.md` and `sprint-status.yaml` remain only in `archive-v6/`, where the source files are preserved.
+- `AGENTS.md` still has old planning and tracker paths at lines 5 and 14–18. They were left unchanged during migration as required by the migration guide and should be refreshed in a separate context update.
+- `_bmad-output/prompt.md` remains at the output root. The ignored backup directory remains present and is not tracked.
+- The BMad v6 installation report still detects legacy installer files/config keys. They were not removed because cleanup is outside this artifact migration.
