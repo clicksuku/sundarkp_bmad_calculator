@@ -5,8 +5,8 @@ status: final
 created: 2026-10-21
 updated: 2026-12-28
 sources:
-  - ../../prds/prd-simpleMathcalc-2026-10-19/prd.md
-  - ../../architecture/architecture-simpleMathcalc-2026-10-21/ARCHITECTURE-SPINE.md
+  - ../prd-simpleMathcalc-2026-10-19/prd-simpleMathcalc-2026-10-19.md
+  - ../architecture-simpleMathcalc-2026-10-21/ARCHITECTURE-SPINE.md
   - DESIGN.md
   - imports/ref-1-light-simple-keypad.png
   - imports/ref-2-dark-scientific-keypad.png

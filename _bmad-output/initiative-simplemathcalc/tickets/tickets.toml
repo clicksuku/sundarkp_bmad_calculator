@@ -1,0 +1,49 @@
+[[epic]]
+id = 1
+slug = "epic-basic-calculator"
+title = "Basic Calculator"
+description = "A user opens CalcHub and does everyday arithmetic with exact decimal results, from the keypad or the keyboard, in a colorful Simple view. Includes project scaffolding (Gradle backend, Vite frontend, API contract, Docker Compose, CI skeleton) as the first story."
+covers = ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R35", "R37", "R38", "R39", "R40", "R41"]
+
+[[epic]]
+id = 2
+slug = "epic-expressions-scientific-functions"
+title = "Expressions & Scientific Functions"
+description = "A user types full expressions with parentheses and operator precedence, uses scientific functions and constants with a DEG/RAD/GRAD toggle, and sees the exact position of any syntax error."
+covers = ["R9", "R10", "R11", "R12", "R13", "R39"]
+
+[[epic]]
+id = 3
+slug = "epic-pipeline-trace-visualizer"
+title = "Pipeline Trace Visualizer"
+description = "A workshop learner sees how any expression is really evaluated, step by step, grouped under the BMAD phase names, beside the calculator."
+covers = ["R29", "R30", "R31", "R32", "R33", "R34", "R36", "R38", "R41"]
+after = [{ epic = 2, needs = "Expression mode must be available for trace evaluation." }]
+
+[[epic]]
+id = 4
+slug = "epic-preferences-themes"
+title = "Preferences & Themes"
+description = "A user sets theme (light, dark, system), precision, default angle unit and number grouping, and they persist across visits."
+covers = ["R27", "R28", "R37"]
+
+[[epic]]
+id = 5
+slug = "epic-memory-history"
+title = "Memory & History"
+description = "A user stores values in memory and searches, recalls and deletes earlier calculations."
+covers = ["R14", "R15", "R16", "R17", "R18", "R19", "R20"]
+
+[[epic]]
+id = 6
+slug = "epic-unit-converter"
+title = "Unit Converter"
+description = "A user converts length, mass, temperature, volume and time in either direction."
+covers = ["R21", "R22", "R23"]
+
+[[epic]]
+id = 7
+slug = "epic-programmer-mode"
+title = "Programmer Mode"
+description = "A developer converts between BIN, OCT, DEC and HEX and uses bitwise operations at a chosen word size."
+covers = ["R24", "R25", "R26"]

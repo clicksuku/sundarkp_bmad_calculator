@@ -1,0 +1,35 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Settings sheet with a persisted theme"
+description = "As a user,\nI want to choose Light, Dark or System and have CalcHub remember it,\nSo that the app looks the way I like every time.\n\nOriginal acceptance criteria:\n**Given** the top bar\n**When** I open Settings\n**Then** a sheet shows the theme choice (Light, Dark, System) with System selected by default\n\n**Given** I choose Dark\n**When** I reload the page\n**Then** the dark theme is applied from the first render, saved through the `StoragePort` (localStorage adapter)\n\n**Given** I choose System\n**When** my OS theme changes\n**Then** CalcHub follows it\n\n**Given** localStorage or IndexedDB is blocked\n**When** I change a setting\n**Then** it works for the current page only and Settings shows a one-line notice that settings will not be saved\n**And** no feature code touches `localStorage` or `indexedDB` directly, only the `StoragePort`\n**And** the sheet traps focus while open and returns it to the opener on close"
+verify = "a sheet shows the theme choice (Light, Dark, System) with System selected by default"
+covers = ["R1", "R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-1-settings-sheet-with-a-persisted-theme"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Precision and number grouping"
+description = "As a user,\nI want to choose how many digits results show and whether they are grouped,\nSo that numbers read the way I prefer.\n\nOriginal acceptance criteria:\n**Given** Settings\n**When** I set Precision to 8\n**Then** `1/3` shows `0.33333333` and Precision is sent as `precision` in every evaluation request\n\n**Given** number grouping is on\n**When** a result is `1234567.89`\n**Then** it shows `1,234,567.89`, and with grouping off it shows `1234567.89`\n\n**Given** a reload\n**When** the app loads\n**Then** Precision and grouping match the saved values\n**And** the default Precision is 15 significant digits"
+verify = "1/3 shows 0.33333333 and Precision is sent as precision in every evaluation request"
+covers = ["R1", "R2", "R3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-2-precision-and-number-grouping"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Default angle unit preference"
+description = "As an engineer,\nI want my usual angle unit remembered,\nSo that I don't set DEG every day.\n\nOriginal acceptance criteria:\n**Given** Settings\n**When** I set the default Angle Unit to RAD\n**Then** new sessions of CalcHub start with RAD selected in the toggle\n\n**Given** I switch the toggle to DEG during use\n**When** I reload\n**Then** DEG is selected because each toggle change is saved as the default Angle Unit\n**And** all preference changes apply immediately without a reload"
+verify = "new sessions of CalcHub start with RAD selected in the toggle"
+covers = ["R1", "R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-3-default-angle-unit-preference"

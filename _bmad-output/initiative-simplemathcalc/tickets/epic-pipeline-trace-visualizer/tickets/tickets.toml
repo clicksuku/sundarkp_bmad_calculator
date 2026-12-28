@@ -1,0 +1,71 @@
+[[entry]]
+id = 1
+type = "story"
+title = "The engine reports what it actually does"
+description = "As a workshop learner,\nI want the trace to come from the real evaluation,\nSo that nothing in it is faked.\n\nOriginal acceptance criteria:\n**Given** an evaluation started with tracing on\n**When** the pipeline runs\n**Then** the engine publishes `TraceEvent`s for tokenize, parse, plan and evaluate, each with `evaluationId`, `stage`, `detail`, `value` and a nanosecond timestamp\n\n**Given** an evaluation started with tracing off\n**When** the pipeline runs\n**Then** no events are published\n\n**Given** `2 + 3 * 4`\n**When** it is traced\n**Then** the evaluate events show multiplication before addition and the intermediate value `12`\n**And** the `TraceEvent` type lives in `sharedkernel`, and a Modulith test proves the engine does not depend on `explainability`"
+verify = "the engine publishes TraceEvents for tokenize, parse, plan and evaluate, each with evaluationId, stage, detail, value and a nanosecond timestamp"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-1-the-engine-reports-what-it-actually-does"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Assemble the trace from events"
+description = "As a workshop learner,\nI want the trace built from the engine's events,\nSo that every step I see is a real one.\n\nOriginal acceptance criteria:\n**Given** `TraceEvent`s for an `evaluationId`\n**When** `explainability` collects them\n**Then** it returns ordered steps, each with its phase label, detail and value\n\n**Given** the stages tokenize, parse, plan and evaluate\n**When** the trace is built\n**Then** they are labelled Analysis, Planning, Solutioning and Implementation, and the mapping lives only in `explainability`\n\n**Given** a trace\n**When** it is built\n**Then** it includes the step count and the total duration in milliseconds, computed from the event timestamps\n\n**Given** a trace that was begun but never collected, or an evaluation that failed\n**When** the buffer is discarded\n**Then** no events for that `evaluationId` remain\n**And** `explainability` listens with a synchronous `@EventListener`, depends only on `sharedkernel`, and stays above 80% test coverage"
+verify = "it returns ordered steps, each with its phase label, detail and value"
+covers = ["R1", "R2", "R3", "R4", "R9"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-2-assemble-the-trace-from-events"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Return the trace with the result"
+description = "As a workshop learner,\nI want the trace in the same response as the result,\nSo that the panel always matches what I just calculated.\n\nOriginal acceptance criteria:\n**Given** `trace: true` in the evaluation request\n**When** it is posted\n**Then** the response contains the result and the trace\n\n**Given** `trace` is omitted or false\n**When** it is posted\n**Then** the response has no trace and the engine publishes no events\n\n**Given** a failed evaluation posted with tracing on\n**When** the server responds\n**Then** it returns the usual error response and keeps no leftover trace buffer\n**And** `gateway` orchestrates the call (begin, evaluate, collect), `api/openapi.yaml` and the generated types are updated, and trace overhead is measured and logged against the 30 ms target (indicative, not a gate)"
+verify = "the response contains the result and the trace"
+covers = ["R1", "R7"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-3-return-the-trace-with-the-result"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Trace Panel beside the calculator"
+description = "As a workshop learner,\nI want a panel next to the calculator,\nSo that I can watch the evaluation as I work.\n\nOriginal acceptance criteria:\n**Given** a screen at least 1024 px wide\n**When** I open CalcHub\n**Then** the calculator is on the left and the Trace Panel on the right, in a split pane\n\n**Given** a narrower screen\n**When** I tap the Trace toggle in the top bar\n**Then** the panel opens as a bottom sheet under 1024 px and can be closed\n\n**Given** nothing has been evaluated\n**When** the panel is open\n**Then** it shows \"Evaluate an expression to see its trace.\"\n\n**Given** I evaluate an expression in Simple or Scientific view\n**When** the result arrives\n**Then** the request asks for a trace and the panel updates to the last successful evaluation\n**And** an error evaluation leaves the previous trace in place"
+verify = "the calculator is on the left and the Trace Panel on the right, in a split pane"
+covers = ["R5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-4-trace-panel-beside-the-calculator"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Phases, steps, detail and metrics in the panel"
+description = "As a workshop learner,\nI want to read each step in order under its phase,\nSo that I understand the pipeline.\n\nOriginal acceptance criteria:\n**Given** a trace\n**When** the panel renders\n**Then** four collapsible groups (Analysis, Planning, Solutioning, Implementation) appear, each with its phase chip, color and name\n\n**Given** a step row\n**When** I expand it\n**Then** I see its detail: tokens, the AST node, or the intermediate value\n\n**Given** the panel\n**When** it renders\n**Then** the footer shows the step count and total duration\n**And** the header shows \"The phase names are an analogy. BMAD is a development-time workflow, not part of how CalcHub runs.\"\n**And** step order matches the real evaluation order, and phase colors use the phase tokens in both themes"
+verify = "four collapsible groups (Analysis, Planning, Solutioning, Implementation) appear, each with its phase chip, color and name"
+covers = ["R2", "R3", "R4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-5-phases-steps-detail-and-metrics-in-the-panel"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Keyboard and screen-reader access to the Trace Panel"
+description = "As a keyboard or screen-reader user,\nI want the whole panel to work without a mouse,\nSo that I can learn from it too.\n\nOriginal acceptance criteria:\n**Given** the app\n**When** I press Alt+T\n**Then** the panel opens or closes and focus moves into it, returning to the opener on close\n\n**Given** focus in the step list\n**When** I press the arrow keys\n**Then** focus moves between rows, and Enter expands or collapses the row\n\n**Given** a sheet is open\n**When** I press Tab\n**Then** focus stays inside it, and Escape closes it\n\n**Given** every control in the panel\n**When** it has focus\n**Then** a visible focus ring shows, and each has an accessible name\n**And** an axe check of the panel reports no serious or critical violations, and `prefers-reduced-motion` turns off panel animation"
+verify = "the panel opens or closes and focus moves into it, returning to the opener on close"
+covers = ["R6", "R8"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-6-keyboard-and-screen-reader-access-to-the-trace-panel"

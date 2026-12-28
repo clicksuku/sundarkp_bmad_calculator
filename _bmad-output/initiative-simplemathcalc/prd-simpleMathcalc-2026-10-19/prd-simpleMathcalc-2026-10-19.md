@@ -1,4 +1,5 @@
 ---
+type: prd
 title: CalcHub
 status: final
 created: 2026-10-19

@@ -10,7 +10,7 @@ created: '2026-10-21'
 updated: '2026-10-21'
 binds: [FR-1..FR-34, NFR-1..NFR-7]
 sources:
-  - _bmad-output/planning-artifacts/prds/prd-simpleMathcalc-2026-10-19/prd.md
+  - _bmad-output/initiative-simplemathcalc/prd-simpleMathcalc-2026-10-19/prd-simpleMathcalc-2026-10-19.md
   - _bmad-output/planning-artifacts/prds/prd-simpleMathcalc-2026-10-19/addendum.md
 companions: []
 ---
