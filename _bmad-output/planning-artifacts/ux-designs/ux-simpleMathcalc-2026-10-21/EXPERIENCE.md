@@ -3,7 +3,7 @@ name: CalcHub
 description: How CalcHub behaves: surfaces, keypad views, states, keyboard, accessibility and the key user flows.
 status: final
 created: 2026-10-21
-updated: 2026-10-21
+updated: 2026-12-28
 sources:
   - ../../prds/prd-simpleMathcalc-2026-10-19/prd.md
   - ../../architecture/architecture-simpleMathcalc-2026-10-21/ARCHITECTURE-SPINE.md
@@ -57,7 +57,7 @@ Friendly, short, plain. Say what happened and what to do next. No jargon, no bla
 
 | Situation | Text |
 | --- | --- |
-| Divide by zero | "Can't divide by zero." |
+| Divide by zero | "Cannot divide by zero." |
 | Syntax error | "Check the expression: unexpected `*` at position 5." (position is 1-based) |
 | Domain error | "√ needs a number that is 0 or more." |
 | Too long / too complex | "That expression is too long or too deeply nested. Try splitting it." |
@@ -122,7 +122,7 @@ Keyboard is a first-class input (FR-7, NFR-4).
 ## Responsive & Platform
 
 - ≥ 1024 px: calculator left, Trace Panel right, History as a drawer over the calculator column.
-- 640-1023 px: calculator centered; Trace Panel opens as a side sheet.
+- 640-1023 px: calculator centered; Trace Panel opens as a bottom sheet.
 - < 640 px: calculator fills the width; Trace Panel and History open as bottom sheets; Scientific view uses `main · func` tabs, as in the light reference.
 - No native app or offline mode in Phase I.
 
@@ -134,7 +134,7 @@ Keyboard is a first-class input (FR-7, NFR-4).
 
 ## Key Flows
 
-- **UJ-1. Maya works out a restaurant bill (Simple view).** Maya opens CalcHub, types `84.50*1.18/4` on her keyboard. The display shows the expression above and `24.9275` below, with the green `=` pressed. She taps `%` for a tip and sees the answer. **Climax:** an exact result with no floating-point artifacts. Edge: she mistypes `/ 0` and sees "Can't divide by zero." with the entry intact.
+- **UJ-1. Maya works out a restaurant bill (Simple view).** Maya opens CalcHub, types `84.50*1.18/4` on her keyboard. The display shows the expression above and `24.9275` below, with the green `=` pressed. She taps `%` for a tip and sees the answer. **Climax:** an exact result with no floating-point artifacts. Edge: she mistypes `/ 0` and sees "Cannot divide by zero." with the entry intact.
 - **UJ-2. Dev checks a physics expression (Scientific view).** Dev presses `Alt+2`, sets DEG, enters `2 + 3 * (4 - 1)^2 + sin(30)`. **Climax:** the Trace Panel lists the steps with a phase color per group. Edge: a typo `2 + * 3` shows "unexpected `*` at position 5", and the cursor stays in the entry. Next day the DEG setting is still applied.
 - **UJ-3. Priya masks a register value (Programmer view).** Priya switches to Programmer, picks 16-bit, enters `FF`, presses OR then `F00`. **Climax:** all four bases update together.
 - **UJ-4. Sam re-uses an earlier result (History, Memory, Converter).** Sam opens History, searches `1.18`, loads an old expression, stores a result with M+, then opens Converter and turns 12.5 miles into `20.1168` km. **Climax:** the History row loads straight into the display.

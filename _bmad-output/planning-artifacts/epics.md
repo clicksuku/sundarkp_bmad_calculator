@@ -96,7 +96,7 @@ NFR8: Data isolation. *Phase II, out of scope for Phase I.*
 - UX-DR8: Memory badge `M` in the display corner when the Memory Register is non-zero.
 - UX-DR9: History drawer: newest-first rows (48 px), search box, page controls, per-row delete with accessible name, clear-all confirmation, empty and no-match states.
 - UX-DR10: Trace Panel: title, analogy notice, four collapsible phase groups with `trace-phase-chip`, ordered step rows (number, stage, detail, value), expandable detail, footer with step count and duration; shows the last successful evaluation; idle message when empty.
-- UX-DR11: Responsive layout: at least 1024 px split pane with History as a drawer; 640 to 1023 px centered calculator with Trace as a side sheet; under 640 px bottom sheets for Trace and History.
+- UX-DR11: Responsive layout: at least 1024 px split pane with History as a drawer; under 1024 px centered calculator with Trace in a bottom sheet; under 640 px History also opens as a bottom sheet.
 - UX-DR12: Settings sheet for theme, Precision, default Angle Unit, number grouping.
 - UX-DR13: Keyboard map: digits, `.`, `+ - * / ^ % ( )`, Enter/`=`, Backspace, Delete (CE), Escape (C), Alt+1 to Alt+4 for views, Alt+H and Alt+T for History and Trace, arrow keys inside lists; shortcut shown in tooltip and accessible name.
 - UX-DR14: Accessibility: accessible names for all keys, visible focus ring, focus trapped in sheets and drawers and returned to the opener, targets 44 px or larger, `prefers-reduced-motion` respected, color never the only signal.
@@ -183,7 +183,7 @@ As a tutorial author,
 I want a runnable Spring Boot service whose module boundaries fail the build when broken,
 So that every later story builds on a verified foundation.
 
-**Requirements:** AR1, AR2, AR3, NFR6
+**Requirements:** AR1, AR2, AR3, AR15, NFR6
 
 **Acceptance Criteria:**
 
@@ -197,8 +197,8 @@ So that every later story builds on a verified foundation.
 **Then** the build fails
 
 **Given** the service is running
-**When** I call `/actuator/health`
-**Then** it returns `UP`
+**When** I call `/actuator/health` and `/actuator/metrics`
+**Then** health returns `UP` and metrics are exposed
 **And** logs are structured JSON
 **And** the Gradle wrapper is committed and there is no database dependency
 
@@ -261,7 +261,7 @@ As a user,
 I want my browser to ask the server to calculate,
 So that every result comes from the exact engine.
 
-**Requirements:** FR1, FR8, NFR1, AR4, AR5, AR12
+**Requirements:** FR1, FR8, NFR1, AR4, AR5, AR12, AR15
 
 **Acceptance Criteria:**
 
@@ -287,6 +287,10 @@ So that every result comes from the exact engine.
 **Then** the server returns 400 with `application/problem+json`
 **And** `gateway` owns the controller and calls the engine only through its published API, numbers cross the wire as strings, and evaluation latency is logged per request so the 100 ms p95 target can be checked locally (indicative, not a gate)
 
+**Given** the gateway handles an evaluation request
+**When** it writes request logs
+**Then** the generated `evaluationId` is present in the MDC and expression text is logged only at DEBUG
+
 ### Story 1.5: Keypad and display for digits, decimals and the four operations
 
 As an everyday user,
@@ -311,6 +315,14 @@ So that I can do quick sums.
 **And** digit and operator keys use their color families and the result line uses the monospace display style
 **And** pressing an operator after another operator replaces the pending operator
 
+**Given** a successful result is displayed after `=`
+**When** I press a digit or decimal point
+**Then** a new calculation starts
+
+**Given** a successful result is displayed after `=`
+**When** I press an operator
+**Then** the result becomes the left operand of the continued calculation
+
 ### Story 1.6: Sign toggle, clear, clear entry and backspace
 
 As an everyday user,
@@ -332,6 +344,7 @@ So that I don't have to start over.
 **Given** any state
 **When** I press C
 **Then** display, operands and pending operator reset
+**And** Memory and History remain unchanged
 
 **Given** the entry `123`
 **When** I press backspace
@@ -374,7 +387,7 @@ So that I know what to fix.
 **Given** `5 / 0 =`
 **When** it is evaluated
 **Then** the server returns 422 with code `DIVISION_BY_ZERO`
-**And** the display shows "Can't divide by zero." with an icon
+**And** the display shows "Cannot divide by zero." with an icon
 
 **Given** an error is showing
 **When** I press C or a digit
@@ -411,6 +424,10 @@ So that CalcHub works for me.
 **And** targets are at least 44 px and key colors meet WCAG AA contrast
 **And** an axe accessibility check of the Simple view reports no serious or critical violations
 
+**Given** the sign toggle
+**When** I use keyboard navigation and activate the button
+**Then** it changes the current entry's sign as the on-screen control does
+
 ### Story 1.10: One-command run and automated checks
 
 As a tutorial author,
@@ -428,7 +445,7 @@ So that readers can follow along reliably.
 **Given** a push or pull request
 **When** GitHub Actions runs
 **Then** it executes backend build and tests, frontend lint and tests, the API regenerate-and-diff check, and a Playwright smoke test (`0.1 + 0.2 = 0.3`)
-**And** JaCoCo enforces 80% coverage on `calculationengine`, and the build fails below it
+**And** JaCoCo enforces 80% coverage on `calculation-engine` and `explainability`, and the build fails below either threshold
 
 ## Epic 2: Expressions & Scientific Functions
 
@@ -529,6 +546,10 @@ So that I can do more than basic arithmetic.
 **Given** the constants `pi` and `e`
 **When** they are evaluated
 **Then** they use the engine's arbitrary-precision values
+
+**Given** I type a scientific function in Simple view
+**When** I evaluate it
+**Then** it is evaluated by the same expression engine
 
 **Given** `sqrt(-1)`, `ln(0)` or `(-3)!`
 **When** they are evaluated
@@ -655,7 +676,7 @@ So that I can watch the evaluation as I work.
 
 **Given** a narrower screen
 **When** I tap the Trace toggle in the top bar
-**Then** the panel opens as a side sheet (640 to 1023 px) or a bottom sheet (under 640 px) and can be closed
+**Then** the panel opens as a bottom sheet under 1024 px and can be closed
 
 **Given** nothing has been evaluated
 **When** the panel is open
@@ -788,7 +809,7 @@ So that I don't set DEG every day.
 
 **Given** I switch the toggle to DEG during use
 **When** I reload
-**Then** the saved default (not the temporary choice) applies unless I changed the default
+**Then** DEG is selected because each toggle change is saved as the default Angle Unit
 **And** all preference changes apply immediately without a reload
 
 ## Epic 5: Memory & History
@@ -847,14 +868,18 @@ So that I can find it later.
 
 **Acceptance Criteria:**
 
-**Given** `2 + 3 =` succeeds
+**Given** a Simple, Scientific, or Programmer calculation succeeds
 **When** the result arrives
-**Then** a History Entry is saved with a UUIDv4 id, the expression, the result, an ISO-8601 UTC timestamp and the Mode (Simple or Scientific)
+**Then** a History Entry is saved with a UUIDv4 id, the expression, the result, an ISO-8601 UTC timestamp and the Mode (Simple, Scientific, or Programmer)
 
 **Given** an evaluation that returns an error
 **When** the error is shown
 **Then** no History Entry is saved
 **And** entries are stored in IndexedDB through the `StoragePort`
+
+**Given** IndexedDB is blocked
+**When** a calculation succeeds
+**Then** its History Entry remains available for the current page session and Settings shows the storage-unavailable notice
 
 ### Story 5.4: History drawer with pages
 
@@ -1048,6 +1073,10 @@ So that I can read register values quickly.
 **And** the request uses `mode=PROGRAMMER` with `base`, the engine uses `BigInteger`, and the default Word Size is 32 bits
 **And** with the Trace Panel open, evaluating in Programmer view updates the trace as it does in Simple and Scientific views
 
+**Given** a keyboard user
+**When** they navigate and activate the base selector and valid value keys
+**Then** they can change bases and enter values without pointer input
+
 ### Story 7.2: Word size selection
 
 As a developer,
@@ -1066,6 +1095,10 @@ So that results behave like my target hardware.
 **When** I enter a value larger than 255
 **Then** a plain-language error says the value does not fit in 8 bits (Phase I: values are non-negative and unsigned; signed display and overflow behavior are deferred to Phase II)
 **And** changing the Word Size re-evaluates the current value and updates all four base displays
+
+**Given** a keyboard user
+**When** they navigate and activate the Word Size selector
+**Then** they can change the selected size without pointer input
 
 ### Story 7.3: Bitwise operations
 
@@ -1089,3 +1122,7 @@ So that I can work out masks and flags.
 **When** they are evaluated
 **Then** the results are `8` and `4`
 **And** AND, OR, XOR, NOT and the shifts use the operator key color and have accessible names
+
+**Given** a keyboard user
+**When** they navigate to and activate a bitwise operator
+**Then** the operation runs as it does from pointer input
