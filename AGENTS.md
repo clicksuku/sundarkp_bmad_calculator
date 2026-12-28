@@ -1,8 +1,8 @@
-<!-- Verified 2026-12-27 against 2a89b718a3714b72e50111837b8f5e30adaf6682. -->
+<!-- Verified 2026-12-28 against 37b42e1b85df15099e84134664cc25d8745496ed. -->
 
 # simpleMathcalc (CalcHub)
 
-CalcHub is planned as a modular Spring backend with a feature-sliced browser client. This repository currently contains planning artifacts but no application source. Product, architecture, and UX decisions live under `_bmad-output/planning-artifacts/`.
+CalcHub is planned as a modular Spring backend with a feature-sliced browser client. This repository currently contains planning artifacts but no application source. The active initiative and its v7 ticket queue live under `_bmad-output/initiative-simplemathcalc/`.
 
 ## Policy
 
@@ -11,11 +11,11 @@ CalcHub is planned as a modular Spring backend with a feature-sliced browser cli
 
 ## Where things are
 
-- Changing requirements, scope, or delivery order: read `_bmad-output/planning-artifacts/prds/prd-simpleMathcalc-2026-10-19/prd.md` and `addendum.md`.
-- Changing backend modules, API contracts, or cross-layer data flow: read `_bmad-output/planning-artifacts/architecture/architecture-simpleMathcalc-2026-10-21/ARCHITECTURE-SPINE.md`.
-- Changing UI behavior, accessibility, or styling: read `_bmad-output/planning-artifacts/ux-designs/ux-simpleMathcalc-2026-10-21/EXPERIENCE.md` and `DESIGN.md`; these files override imported mockups.
-- Breaking down or checking planned work: read `_bmad-output/planning-artifacts/epics.md`; it is a planning artifact, not the current v7 ticket queue.
-- Treat `_bmad-output/implementation-artifacts/sprint-status.yaml` as a legacy ledger, not authoritative v7 ticket status.
+- Changing requirements, scope, or delivery order: read `_bmad-output/initiative-simplemathcalc/prd-simpleMathcalc-2026-10-19/prd-simpleMathcalc-2026-10-19.md` and `addendum.md`.
+- Changing backend modules, API contracts, or cross-layer data flow: read `_bmad-output/initiative-simplemathcalc/architecture-simpleMathcalc-2026-10-21/ARCHITECTURE-SPINE.md`.
+- Changing UI behavior, accessibility, or styling: read `_bmad-output/initiative-simplemathcalc/ux-simpleMathcalc-2026-10-21/EXPERIENCE.md` and `DESIGN.md`; these files override imported mockups.
+- Breaking down or checking planned work: use `_bmad-output/initiative-simplemathcalc/initiative-simplemathcalc.md` and the initiative and epic `tickets/tickets.toml` files.
+- Treat `_bmad-output/initiative-simplemathcalc/archive-v6/epics.md` and `sprint-status.yaml` as preserved source history; the v7 TOML ticket files are authoritative.
 - Keep BMad planning artifacts under `_bmad-output/`; the PRD explicitly rules out `/docs`.
 
 ## Running and verifying
