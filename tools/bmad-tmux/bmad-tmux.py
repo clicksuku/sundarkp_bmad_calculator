@@ -483,7 +483,7 @@ def worker_status(project):
 
 def check_prerequisites(project):
     agent_cli = os.environ.get("BMAD_AGENT_CLI", "codex")
-    for binary in ("tmux", "git", "gh", agent_cli):
+    for binary in ("tmux", "git", "gh", "uv", agent_cli):
         if shutil.which(binary) is None:
             raise RuntimeError(f"Required executable not found: {binary}")
     run(["gh", "auth", "status"], cwd=project["root"], capture=True)
@@ -497,12 +497,25 @@ def check_prerequisites(project):
         raise RuntimeError("A git remote named origin is required for PR publication.")
 
 
+def warm_renderer(project):
+    renderer = project["root"] / "_bmad/scripts/render_skill.py"
+    if not renderer.is_file():
+        raise RuntimeError(f"BMad skill renderer not found: {renderer}")
+    try:
+        # The renderer declares Jinja2 in PEP 723 metadata. `--help` imports it
+        # and warms uv's normal cache without rendering or changing project files.
+        run(["uv", "run", renderer, "--help"], cwd=project["root"], capture=True)
+    except Exception as exc:
+        raise RuntimeError(f"Could not prepare BMad renderer dependencies before starting tmux: {exc}") from exc
+
+
 def tmux_session(project):
     return f"bmad-{safe(project['root'].name)[:18]}-sprint"
 
 
 def start(project):
     check_prerequisites(project)
+    warm_renderer(project)
     project["state_dir"].mkdir(parents=True, exist_ok=True)
     if (project["state_dir"] / "state.json").exists():
         state = load_state(project)
