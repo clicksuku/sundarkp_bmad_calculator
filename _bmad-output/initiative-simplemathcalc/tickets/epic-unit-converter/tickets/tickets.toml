@@ -1,47 +1,51 @@
 [[entry]]
 id = 1
+phase = 5
 type = "story"
 title = "Units defined as data"
 description = "As a tutorial author,\nI want conversion factors in data files,\nSo that adding a unit never needs a code change.\n\nOriginal acceptance criteria:\n**Given** `backend/src/main/resources/units/*.yaml`\n**When** the service starts\n**Then** one file per Unit Category (length, mass, temperature, volume, time) is loaded with exact decimal-string factors\n\n**Given** `GET /api/v1/units`\n**When** it is called\n**Then** it returns the categories and their units\n**And** adding a new unit entry to a YAML file makes it appear in the response without changing code, proven by a test\n**And** `api/openapi.yaml` and the generated types are updated"
 verify = "one file per Unit Category (length, mass, temperature, volume, time) is loaded with exact decimal-string factors"
 covers = ["R3"]
-after = []
+after = ["3.1", "3.6"]
 hitl = false
 risk = "low"
 v6_key = "6-1-units-defined-as-data"
 
 [[entry]]
 id = 2
+phase = 5
 type = "story"
 title = "Convert length, mass, volume and time"
 description = "As a power user,\nI want to convert between units,\nSo that I get exact answers without looking up factors.\n\nOriginal acceptance criteria:\n**Given** `POST /api/v1/conversions` with 12.5 miles to kilometres\n**When** it is posted\n**Then** the result is `\"20.1168\"`\n\n**Given** a conversion between units in the same category\n**When** it is posted\n**Then** it uses `BigDecimal` math from the data file only\n\n**Given** units from different categories or an unknown unit\n**When** it is posted\n**Then** the server returns 422 with a stable error `code`"
 verify = "the result is \"20.1168\""
 covers = ["R1"]
-after = []
+after = [1]
 hitl = false
 risk = "low"
 v6_key = "6-2-convert-length-mass-volume-and-time"
 
 [[entry]]
 id = 3
+phase = 5
 type = "story"
 title = "Temperature conversions"
 description = "As a power user,\nI want Celsius, Fahrenheit and Kelvin to convert correctly,\nSo that temperature results are right even though they use offsets.\n\nOriginal acceptance criteria:\n**Given** 100 °C\n**When** it is converted to °F\n**Then** the result is `\"212\"`\n\n**Given** 0 K\n**When** it is converted to °C\n**Then** the result is `\"-273.15\"`\n**And** offsets are defined in the temperature YAML entry, not hard-coded in logic"
 verify = "the result is \"212\""
 covers = ["R1"]
-after = []
+after = [2]
 hitl = false
 risk = "low"
 v6_key = "6-3-temperature-conversions"
 
 [[entry]]
 id = 4
+phase = 5
 type = "story"
 title = "Converter view with two linked fields"
 description = "As a power user,\nI want a converter screen where editing either side updates the other,\nSo that I can go in either direction.\n\nOriginal acceptance criteria:\n**Given** the top bar\n**When** I choose Converter (or press Alt+4)\n**Then** I see category tabs, two fields with unit pickers, and a swap button\n\n**Given** I edit the \"from\" field\n**When** I stop typing\n**Then** the \"to\" field updates, and editing \"to\" updates \"from\"\n\n**Given** the swap button\n**When** I press it\n**Then** the units swap while the values stay consistent\n**And** the unit list comes from `GET /api/v1/units`, the Converter view does not show the Trace Panel, and all controls are keyboard operable with accessible names"
 verify = "I see category tabs, two fields with unit pickers, and a swap button"
 covers = ["R2"]
-after = []
+after = [2, 3, "1.2"]
 hitl = false
 risk = "low"
 v6_key = "6-4-converter-view-with-two-linked-fields"

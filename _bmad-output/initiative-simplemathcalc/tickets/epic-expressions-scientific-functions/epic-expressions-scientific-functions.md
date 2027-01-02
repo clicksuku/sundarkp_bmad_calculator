@@ -1,6 +1,7 @@
 ---
 type: epic
 title: "Expressions & Scientific Functions"
+phase: 2
 parent: initiative-simplemathcalc
 covers: [R9, R10, R11, R12, R13, R39]
 refined: true
@@ -18,6 +19,10 @@ companions:
 ## Description
 
 A user types full expressions with parentheses and operator precedence, uses scientific functions and constants with a DEG/RAD/GRAD toggle, and sees the exact position of any syntax error.
+
+## Delivery phase
+
+Phase 2 of the owner-directed release sequence in `initiative-simplemathcalc.md`. This epic is not eligible before its phase gate opens.
 
 ## Outcome
 

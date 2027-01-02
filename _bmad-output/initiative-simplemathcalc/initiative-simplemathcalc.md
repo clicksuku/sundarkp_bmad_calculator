@@ -73,11 +73,23 @@ Everyday users, students, developers, and workshop learners can calculate, conve
 - BMAD is a development-time workflow and must not be added as a runtime dependency.
 - NFR8 is Phase II data isolation and is not a Phase I delivery requirement.
 
+## Delivery phases
+
+Owner-directed reset, 2027-01-01. This release sequence narrows the original PRD's broad Phase I into smaller deliverable phases. It preserves the original requirements for later work. These delivery phase numbers are separate from the PRD's Phase II identity milestone; identity, accounts, and server-side user data remain out of scope.
+
+1. **Phase I — Working calculator — planned:** keypad, four arithmetic operations, exact decimal results, and clear, recoverable errors. Work is limited to Basic Calculator stories 1.1–1.5, 1.8, and 1.10. No percent, extra editing controls, scientific functions, persistence, trace, or utility modes.
+2. **Phase II — Calculator essentials — locked by Phase I:** sign toggle, clear entry, backspace, percent, keyboard operation, accessible keypad, expression entry, precedence, syntax positions, and scientific functions.
+3. **Phase III — Personal settings and recall — locked:** preferences, browser-owned memory, and calculation history.
+4. **Phase IV — Evaluation learning trace — locked:** real pipeline trace, trace panel, details, metrics, and accessible interaction.
+5. **Phase V — Specialized tools — locked:** unit converter and programmer mode.
+
+The phases are ordered delivery gates. A later phase becomes eligible only after all stories in the preceding phase are done. Phase I is the only open target for the next run.
+
 ## Done when
 
-- Every in-scope FR1–FR34 acceptance criterion is satisfied.
-- The calculator remains keyboard-accessible and meets the PRD accessibility and security requirements.
-- The real evaluation trace and Phase I browser-owned state work across the shipped capabilities.
+- Phase I stories meet their acceptance criteria and are marked done.
+- The Phase I calculator returns exact results for the four operations and recovers from calculation errors without reloading.
+- Later phases remain planned until their delivery gate opens.
 
 ## Boundaries
 
@@ -95,4 +107,6 @@ Everyday users, students, developers, and workshop learners can calculate, conve
 
 ## Notes
 
+- Phase I error recovery uses a recovery-only Clear control that appears with the error, or entry of a digit. General keypad C, CE, and backspace controls remain in Phase II story 1.6. This keeps story 1.8's recovery criterion within the Phase I editing-control boundary.
+- The first generated Phase I calculator and its evidence were archived under `_V1/` on 2027-01-02. The Phase I tickets and runner state were reset so the workflow can generate Phase I again into the root-level source folders. Later phases remain locked until that run is reviewed and its gate is opened.
 - Parked: R42 (NFR8) — Phase II data isolation is outside Phase I scope.

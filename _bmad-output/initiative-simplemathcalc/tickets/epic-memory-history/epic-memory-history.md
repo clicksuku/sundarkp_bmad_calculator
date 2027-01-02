@@ -1,6 +1,7 @@
 ---
 type: epic
 title: "Memory & History"
+phase: 3
 parent: initiative-simplemathcalc
 covers: [R14, R15, R16, R17, R18, R19, R20]
 refined: true
@@ -18,6 +19,10 @@ companions:
 ## Description
 
 A user stores values in memory and searches, recalls and deletes earlier calculations.
+
+## Delivery phase
+
+Phase 3 of the owner-directed release sequence in `initiative-simplemathcalc.md`. This epic is not eligible before its phase gate opens.
 
 ## Outcome
 

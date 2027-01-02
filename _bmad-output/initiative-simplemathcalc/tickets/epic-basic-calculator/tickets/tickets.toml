@@ -1,10 +1,22 @@
 [[entry]]
 id = 1
+phase = 1
 type = "story"
-title = "Backend skeleton with enforced module boundaries"
-description = "As a tutorial author,\nI want a runnable Spring Boot service whose module boundaries fail the build when broken,\nSo that every later story builds on a verified foundation.\n\nOriginal acceptance criteria:\n**Given** a fresh checkout\n**When** I run `./gradlew build`\n**Then** the build succeeds on Java 21 with Spring Boot 3.5.x and Spring Modulith 1.4.x\n**And** modules `gateway`, `calculationengine`, `explainability`, `conversion` and `sharedkernel` exist under `com.bmad.calculator`\n\n**Given** a class in one module imports another module's `internal` package\n**When** `ModularityTests` runs\n**Then** the build fails\n\n**Given** the service is running\n**When** I call `/actuator/health` and `/actuator/metrics`\n**Then** health returns `UP` and metrics are exposed\n**And** logs are structured JSON\n**And** the Gradle wrapper is committed and there is no database dependency"
-verify = "the build succeeds on Java 21 with Spring Boot 3.5.x and Spring Modulith 1.4.x"
-covers = ["R13"]
+title = "Minimal backend foundation"
+description = """
+As a user,
+I want a small calculation service to start locally,
+So that the keypad can request arithmetic results.
+
+Phase I acceptance criteria:
+**Given** a fresh checkout with Java 21
+**When** I run the documented backend command
+**Then** the Spring Boot service builds and starts
+**And** the backend has no database, identity, session, conversion, trace, or persistence components
+**And** the Gradle wrapper is present and the app can be built offline from a clean copied directory
+"""
+verify = "the Spring Boot service builds and starts from a fresh checkout"
+covers = ["R1", "R8"]
 after = []
 hitl = false
 risk = "low"
@@ -12,11 +24,22 @@ v6_key = "1-1-backend-skeleton-with-enforced-module-boundaries"
 
 [[entry]]
 id = 2
+phase = 1
 type = "story"
-title = "Frontend skeleton with colorful light/dark theme"
-description = "As a user,\nI want CalcHub to open in a clean, colored page that follows my system theme,\nSo that it feels polished from the first visit.\n\nOriginal acceptance criteria:\n**Given** `npm run dev`\n**When** I open the app\n**Then** I see a top bar and an empty Simple-view shell built with React 18, TypeScript, Vite and Tailwind\n\n**Given** my OS is set to dark\n**When** the page loads\n**Then** the dark tokens from DESIGN.md apply, and the light tokens apply when the OS is light\n**And** all color, type, radius and spacing tokens are defined as Tailwind theme variables\n**And** the feature-folder structure from the architecture exists, with each feature exposing only `index.ts`"
-verify = "I see a top bar and an empty Simple-view shell built with React 18, TypeScript, Vite and Tailwind"
-covers = []
+title = "Minimal keypad shell"
+description = """
+As a user,
+I want a basic calculator page with a keypad and display,
+So that I can enter arithmetic from the first usable version.
+
+Phase I acceptance criteria:
+**Given** I start the frontend with the documented command
+**When** I open the app
+**Then** I see a simple display, digit keys, decimal key, four operation keys, and an equals key
+**And** the page has readable labels and native button controls
+"""
+verify = "I see a simple display, digit keys, decimal key, four operation keys, and an equals key"
+covers = ["R1"]
 after = []
 hitl = false
 risk = "low"
@@ -24,96 +47,192 @@ v6_key = "1-2-frontend-skeleton-with-colorful-light-dark-theme"
 
 [[entry]]
 id = 3
+phase = 1
 type = "story"
-title = "Exact decimal evaluation engine"
-description = "As a user,\nI want the calculation engine to compute exactly,\nSo that results never show floating-point artifacts.\n\nOriginal acceptance criteria:\n**Given** `0.1+0.2`\n**When** the engine evaluates it\n**Then** the result is `0.3`\n**And** `1.1*1.1` gives `1.21`\n\n**Given** `1/3` and precision 15\n**When** the engine evaluates it\n**Then** the result is rounded to 15 significant digits\n\n**Given** a number or two operands joined by `+`, `-`, `*` or `/`\n**When** the engine evaluates it\n**Then** the pipeline runs lexer, parser, planner, evaluator in that order, using `BigDecimal` with `DECIMAL128` internally\n\n**Given** `5/0`\n**When** the engine evaluates it\n**Then** it raises a division-by-zero error that carries the code `DIVISION_BY_ZERO`\n\n**Given** text longer than 256 characters\n**When** the engine evaluates it\n**Then** it raises a limit-exceeded error that carries the code `LIMIT_EXCEEDED`\n**And** the engine's published API is `Evaluator.evaluate(...)`, everything else is in an `internal` package, and `ModularityTests` still passes\n**And** the engine has unit tests and stays above 80% coverage"
+title = "Exact decimal four-operation engine"
+description = """
+As a user,
+I want basic arithmetic evaluated with exact decimal math,
+So that results such as `0.1 + 0.2` display as `0.3`.
+
+Phase I acceptance criteria:
+**Given** a number or two operands joined by `+`, `-`, `*` or `/`
+**When** the engine evaluates the input
+**Then** it uses decimal arithmetic and returns the exact result without floating-point artifacts
+
+**Given** `5 / 0` or malformed input
+**When** the engine evaluates it
+**Then** it returns a stable calculation error
+
+**Given** user-supplied expression text
+**When** it is evaluated
+**Then** a safe parser handles it, input length is limited, and input is never executed as code
+**And** automated unit tests cover each operation, decimal precision, invalid input, and division by zero
+"""
 verify = "the result is 0.3"
-covers = ["R1", "R8", "R10", "R12"]
-after = []
+covers = ["R1", "R8", "R39"]
+after = [1]
 hitl = false
 risk = "low"
 v6_key = "1-3-exact-decimal-evaluation-engine"
 
 [[entry]]
 id = 4
+phase = 1
 type = "story"
-title = "Evaluation API with a contract-first OpenAPI"
-description = "As a user,\nI want my browser to ask the server to calculate,\nSo that every result comes from the exact engine.\n\nOriginal acceptance criteria:\n**Given** `api/openapi.yaml` defines `POST /api/v1/evaluations`\n**When** I build\n**Then** the server interfaces and TypeScript types are generated from it\n**And** a check task fails if regenerating them changes the committed output (Story 1.10 runs it in CI)\n\n**Given** `{\"expression\":\"0.1+0.2\"}`\n**When** it is posted\n**Then** the response is 200 with the result as the string `\"0.3\"`\n\n**Given** an optional `precision` in the request\n**When** it is omitted\n**Then** the default is 15 significant digits\n\n**Given** `5/0`, or an expression over 256 characters\n**When** it is posted\n**Then** the server returns 422 with `application/problem+json` and code `DIVISION_BY_ZERO` or `LIMIT_EXCEEDED`\n\n**Given** a malformed request body\n**When** it is posted\n**Then** the server returns 400 with `application/problem+json`\n**And** `gateway` owns the controller and calls the engine only through its published API, numbers cross the wire as strings, and evaluation latency is logged per request so the 100 ms p95 target can be checked locally (indicative, not a gate)\n\n**Given** the gateway handles an evaluation request\n**When** it writes request logs\n**Then** the generated `evaluationId` is present in the MDC and expression text is logged only at DEBUG"
+title = "Evaluation API for basic arithmetic"
+description = """
+As a user,
+I want the browser to ask the service to evaluate a basic calculation,
+So that the result comes from the exact decimal engine.
+
+Phase I acceptance criteria:
+**Given** `POST /api/v1/evaluations` with `{"expression":"0.1+0.2"}`
+**When** the request succeeds
+**Then** the response contains the result as the JSON string `"0.3"`
+
+**Given** an omitted precision
+**When** the service evaluates a repeating decimal
+**Then** it uses 15 significant digits by default
+
+**Given** division by zero or invalid input
+**When** the expression is posted
+**Then** the service returns a clear, stable error response
+**And** the gateway calls the engine through its published API and numeric values cross the API as strings
+"""
 verify = "the server interfaces and TypeScript types are generated from it"
-covers = ["R1", "R8", "R9"]
-after = []
+covers = ["R1", "R8", "R39"]
+after = [3]
 hitl = false
 risk = "low"
 v6_key = "1-4-evaluation-api-with-a-contract-first-openapi"
 
 [[entry]]
 id = 5
+phase = 1
 type = "story"
 title = "Keypad and display for digits, decimals and the four operations"
-description = "As an everyday user,\nI want to tap digits and operators and see the answer,\nSo that I can do quick sums.\n\nOriginal acceptance criteria:\n**Given** the Simple view\n**When** I tap `7 + 5 =`\n**Then** the display shows `7 + 5` above and `12` below\n\n**Given** `2 + 3 × 4` entered on the keypad\n**When** I press `=`\n**Then** the result is `20` (left to right)\n\n**Given** a number already has a decimal point\n**When** I press `.` again\n**Then** nothing changes\n**And** digit and operator keys use their color families and the result line uses the monospace display style\n**And** pressing an operator after another operator replaces the pending operator\n\n**Given** a successful result is displayed after `=`\n**When** I press a digit or decimal point\n**Then** a new calculation starts\n\n**Given** a successful result is displayed after `=`\n**When** I press an operator\n**Then** the result becomes the left operand of the continued calculation"
+description = """
+As an everyday user,
+I want to tap digits and the four operation keys and see the answer,
+So that I can do quick sums.
+
+Phase I acceptance criteria:
+**Given** the Simple view
+**When** I tap `7 + 5 =`
+**Then** the display shows the entered calculation and `12`
+
+**Given** `2 + 3 × 4` entered on the keypad
+**When** I press `=`
+**Then** the result is `20` (left to right)
+
+**Given** a number already has a decimal point
+**When** I press `.` again
+**Then** nothing changes
+
+**Given** a successful result is displayed after `=`
+**When** I press a digit or an operator
+**Then** a new entry starts or the result continues as the left operand
+"""
 verify = "the display shows 7 + 5 above and 12 below"
-covers = ["R1", "R2", "R5"]
-after = []
+covers = ["R1"]
+after = [2, 4]
 hitl = false
 risk = "low"
 v6_key = "1-5-keypad-and-display-for-digits-decimals-and-the-four-operations"
 
 [[entry]]
 id = 6
+phase = 2
 type = "story"
 title = "Sign toggle, clear, clear entry and backspace"
 description = "As an everyday user,\nI want to fix mistakes quickly,\nSo that I don't have to start over.\n\nOriginal acceptance criteria:\n**Given** the entry `5`\n**When** I press `+/-`\n**Then** it shows `-5`, and pressing again shows `5`\n\n**Given** `8 + 3` pending\n**When** I press CE\n**Then** `8 +` remains and the entry is cleared\n\n**Given** any state\n**When** I press C\n**Then** display, operands and pending operator reset\n**And** Memory and History remain unchanged\n\n**Given** the entry `123`\n**When** I press backspace\n**Then** it shows `12`\n**And** clear keys use the coral clear family"
 verify = "it shows -5, and pressing again shows 5"
 covers = ["R2", "R4"]
-after = []
+after = [5, 8, 10]
 hitl = false
 risk = "low"
 v6_key = "1-6-sign-toggle-clear-clear-entry-and-backspace"
 
 [[entry]]
 id = 7
+phase = 2
 type = "story"
 title = "Percent"
 description = "As an everyday user,\nI want a percent key,\nSo that I can add tips and discounts.\n\nOriginal acceptance criteria:\n**Given** `200 + 10 %`\n**When** I press `=`\n**Then** the result is `220`\n\n**Given** `50 %` alone\n**When** it is evaluated\n**Then** the result is `0.5`\n\n**Given** `200 - 10 %`\n**When** it is evaluated\n**Then** the result is `180`\n**And** percent semantics are defined only in the engine grammar, and the browser sends the expression unchanged"
 verify = "the result is 220"
 covers = ["R3"]
-after = []
+after = [5, 8, 10]
 hitl = false
 risk = "low"
 v6_key = "1-7-percent"
 
 [[entry]]
 id = 8
+phase = 1
 type = "story"
-title = "Plain-language errors and recovery"
-description = "As a user,\nI want clear messages when something can't be calculated,\nSo that I know what to fix.\n\nOriginal acceptance criteria:\n**Given** `5 / 0 =`\n**When** it is evaluated\n**Then** the server returns 422 with code `DIVISION_BY_ZERO`\n**And** the display shows \"Cannot divide by zero.\" with an icon\n\n**Given** an error is showing\n**When** I press C or a digit\n**Then** normal entry resumes without a reload\n\n**Given** the server is unreachable\n**When** I press `=`\n**Then** an inline \"Can't reach the calculator service\" message appears and the keypad stays usable\n**And** errors use RFC 9457 `application/problem+json` with a stable `code`, and all texts come from `shared/strings`\n**And** an in-flight request is cancelled when a new key is pressed\n**And** the result line announces changes through an `aria-live=\"polite\"` region"
-verify = "the server returns 422 with code DIVISION_BY_ZERO"
-covers = ["R6", "R12"]
-after = []
+title = "Clear errors and recovery"
+description = """
+As a user,
+I want a clear explanation when a calculation fails,
+So that I can correct it and continue.
+
+Phase I acceptance criteria:
+**Given** `5 / 0 =`
+**When** it is evaluated
+**Then** the display shows “Cannot divide by zero.”
+
+**Given** invalid input or an unavailable service
+**When** evaluation fails
+**Then** a plain-language error appears and the keypad remains usable
+
+**Given** an error is showing
+**When** I activate the recovery-only Clear control shown with the error or enter a digit
+**Then** the error and failed calculation are cleared and normal entry resumes without reloading
+**And** calculation errors are not displayed as NaN or technical stack traces
+
+The recovery-only Clear control is visible only while an error is shown. It is the Phase I error-recovery action, not the general keypad editing control: full C, CE, and backspace keypad behavior remains in story 1.6.
+"""
+verify = "division by zero shows a clear message and the calculator remains usable"
+covers = ["R6", "R39"]
+after = [5]
 hitl = false
 risk = "low"
 v6_key = "1-8-plain-language-errors-and-recovery"
 
 [[entry]]
 id = 9
+phase = 2
 type = "story"
 title = "Keyboard operation and accessible keypad"
 description = "As a keyboard or screen-reader user,\nI want to operate every key without a mouse,\nSo that CalcHub works for me.\n\nOriginal acceptance criteria:\n**Given** focus is on the page\n**When** I type digits, `. + - * / %` and Enter\n**Then** they behave like the on-screen keys (`*` shows as `×`, `/` as `÷`)\n\n**Given** Backspace, Delete and Escape\n**When** they are pressed\n**Then** they act as backspace, CE and C\n\n**Given** the keypad\n**When** I tab through it\n**Then** the order follows visual order, every key is a native button with an accessible name, and a visible focus ring shows\n**And** targets are at least 44 px and key colors meet WCAG AA contrast\n**And** an axe accessibility check of the Simple view reports no serious or critical violations\n\n**Given** the sign toggle\n**When** I use keyboard navigation and activate the button\n**Then** it changes the current entry's sign as the on-screen control does"
 verify = "they behave like the on-screen keys (* shows as ×, / as ÷)"
-covers = ["R7", "R11"]
-after = []
+covers = ["R7", "R38"]
+after = [6, 7, 8, 10]
 hitl = false
 risk = "low"
 v6_key = "1-9-keyboard-operation-and-accessible-keypad"
 
 [[entry]]
 id = 10
+phase = 1
 type = "story"
-title = "One-command run and automated checks"
-description = "As a tutorial author,\nI want one command to run the whole app and a pipeline to check it,\nSo that readers can follow along reliably.\n\nOriginal acceptance criteria:\n**Given** Docker is installed\n**When** I run `docker compose up`\n**Then** `web` (nginx) and `api` (Spring Boot) start and CalcHub works at one URL with `/api` proxied\n\n**Given** a push or pull request\n**When** GitHub Actions runs\n**Then** it executes backend build and tests, frontend lint and tests, the API regenerate-and-diff check, and a Playwright smoke test (`0.1 + 0.2 = 0.3`)\n**And** JaCoCo enforces 80% coverage on `calculation-engine` and `explainability`, and the build fails below either threshold"
-verify = "web (nginx) and api (Spring Boot) start and CalcHub works at one URL with /api proxied"
-covers = ["R14"]
-after = []
+title = "Local run and Phase I checks"
+description = """
+As a user,
+I want clear local run instructions and checks for the basic calculator,
+So that I can try the first phase from a fresh checkout.
+
+Phase I acceptance criteria:
+**Given** a fresh checkout with the documented prerequisites
+**When** I follow the local run instructions
+**Then** I can start the frontend and backend and calculate `0.1 + 0.2` as `0.3`
+**And** automated checks cover the four operations, exact decimal results, division-by-zero errors, and recovery
+**And** Docker, hosted CI, and publication steps are deferred
+"""
+verify = "the local run instructions start the app and `0.1 + 0.2` displays `0.3`"
+covers = ["R1", "R6", "R8"]
+after = [8]
 hitl = false
 risk = "low"
 v6_key = "1-10-one-command-run-and-automated-checks"

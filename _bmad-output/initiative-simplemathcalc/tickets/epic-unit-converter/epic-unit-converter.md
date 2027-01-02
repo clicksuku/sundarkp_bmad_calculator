@@ -1,6 +1,7 @@
 ---
 type: epic
 title: "Unit Converter"
+phase: 5
 parent: initiative-simplemathcalc
 covers: [R21, R22, R23]
 refined: true
@@ -18,6 +19,10 @@ companions:
 ## Description
 
 A user converts length, mass, temperature, volume and time in either direction.
+
+## Delivery phase
+
+Phase 5 of the owner-directed release sequence in `initiative-simplemathcalc.md`. This epic is not eligible before its phase gate opens.
 
 ## Outcome
 

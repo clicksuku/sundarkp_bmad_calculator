@@ -1,6 +1,7 @@
 ---
 type: epic
 title: "Preferences & Themes"
+phase: 3
 parent: initiative-simplemathcalc
 covers: [R27, R28, R37]
 refined: true
@@ -18,6 +19,10 @@ companions:
 ## Description
 
 A user sets theme (light, dark, system), precision, default angle unit and number grouping, and they persist across visits.
+
+## Delivery phase
+
+Phase 3 of the owner-directed release sequence in `initiative-simplemathcalc.md`. This epic is not eligible before its phase gate opens.
 
 ## Outcome
 

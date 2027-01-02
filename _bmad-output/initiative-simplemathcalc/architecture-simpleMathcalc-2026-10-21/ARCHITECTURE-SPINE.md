@@ -17,6 +17,8 @@ companions: []
 
 # Architecture Spine — CalcHub
 
+> **Checkout note (2027-01-02):** The path map below is the target for the next Phase I run. The first generated calculator was moved to `_V1/` for reference and its evidence is under `_V1/evidence/`; regeneration writes fresh backend, frontend, and API code to the root-level paths shown here.
+
 ## Design Paradigm
 
 **Modular monolith, stateless server, stateful client.** One Spring Boot deployable whose Spring Modulith modules (top-level packages under `com.bmad.calculator`) are verified by test. The server computes and holds no user data. The browser holds all user state (keystroke state, Memory Register, History, Preferences) and calls the server for every calculation.

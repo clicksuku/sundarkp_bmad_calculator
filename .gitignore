@@ -1,24 +1,64 @@
-# Compiled class file
-*.class
+# Secrets and personal machine configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+.netrc
+.npmrc
+.pypirc
+.aws/
+.ssh/
+_bmad/config.user.toml
+_bmad/**/*.user.toml
 
-# Log file
+# Archives and local working material
+_V1/
+scripts/
+tmp/
+.cache/
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# Logs and test output
 *.log
+coverage/
+test-results/
+playwright-report/
 
-# BlueJ files
-*.ctxt
-
-# Mobile Tools for Java (J2ME)
-.mtj.tmp/
-
-# Package Files #
+# Java and Gradle
+*.class
 *.jar
+!backend/gradle/wrapper/gradle-wrapper.jar
 *.war
-*.nar
 *.ear
-*.zip
-*.tar.gz
-*.rar
-
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+.gradle/
+backend/build/
 hs_err_pid*
 replay_pid*
+
+# JavaScript and TypeScript
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Local runtime state
+.git/bmad-tmux/

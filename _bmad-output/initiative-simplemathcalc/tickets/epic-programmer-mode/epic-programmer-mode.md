@@ -1,6 +1,7 @@
 ---
 type: epic
 title: "Programmer Mode"
+phase: 5
 parent: initiative-simplemathcalc
 covers: [R24, R25, R26]
 refined: true
@@ -18,6 +19,10 @@ companions:
 ## Description
 
 A developer converts between BIN, OCT, DEC and HEX and uses bitwise operations at a chosen word size.
+
+## Delivery phase
+
+Phase 5 of the owner-directed release sequence in `initiative-simplemathcalc.md`. This epic is not eligible before its phase gate opens.
 
 ## Outcome
 

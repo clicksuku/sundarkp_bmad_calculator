@@ -1,83 +1,90 @@
 [[entry]]
 id = 1
+phase = 3
 type = "story"
 title = "Memory keys"
 description = "As a power user,\nI want MC, MR, M+, M- and MS keys,\nSo that I can hold a value while I work on something else.\n\nOriginal acceptance criteria:\n**Given** the display shows `12`\n**When** I press MS\n**Then** `12` is stored, and an `M` badge appears in the display corner\n\n**Given** a stored `12` and the display shows `5`\n**When** I press M+\n**Then** memory becomes `17`, and M- from `17` with `5` shown makes it `12`\n\n**Given** a stored value\n**When** I press MR\n**Then** it is placed into the current entry\n\n**Given** a stored value\n**When** I press MC\n**Then** memory becomes zero and the badge disappears\n**And** memory keys use the teal memory color family and have accessible names"
 verify = "12 is stored, and an M badge appears in the display corner"
 covers = ["R1"]
-after = []
+after = ["2.5"]
 hitl = false
 risk = "low"
 v6_key = "5-1-memory-keys"
 
 [[entry]]
 id = 2
+phase = 3
 type = "story"
 title = "Memory survives reloads"
 description = "As a power user,\nI want my stored value to still be there tomorrow,\nSo that I don't lose it when I close the tab.\n\nOriginal acceptance criteria:\n**Given** a stored value\n**When** I reload the page or restart the browser\n**Then** MR still recalls it and the badge still shows\n**And** the value is saved through the `StoragePort`, and with blocked storage it works for the current page only"
 verify = "MR still recalls it and the badge still shows"
 covers = ["R2"]
-after = []
+after = [1]
 hitl = false
 risk = "low"
 v6_key = "5-2-memory-survives-reloads"
 
 [[entry]]
 id = 3
+phase = 3
 type = "story"
 title = "Record every successful calculation"
 description = "As a power user,\nI want each result saved automatically,\nSo that I can find it later.\n\nOriginal acceptance criteria:\n**Given** a Simple, Scientific, or Programmer calculation succeeds\n**When** the result arrives\n**Then** a History Entry is saved with a UUIDv4 id, the expression, the result, an ISO-8601 UTC timestamp and the Mode (Simple, Scientific, or Programmer)\n\n**Given** an evaluation that returns an error\n**When** the error is shown\n**Then** no History Entry is saved\n**And** entries are stored in IndexedDB through the `StoragePort`\n\n**Given** IndexedDB is blocked\n**When** a calculation succeeds\n**Then** its History Entry remains available for the current page session and Settings shows the storage-unavailable notice"
 verify = "a History Entry is saved with a UUIDv4 id, the expression, the result, an ISO-8601 UTC timestamp and the Mode (Simple, Scientific, or Programmer)"
 covers = ["R3"]
-after = []
+after = ["1.5"]
 hitl = false
 risk = "low"
 v6_key = "5-3-record-every-successful-calculation"
 
 [[entry]]
 id = 4
+phase = 3
 type = "story"
 title = "History drawer with pages"
 description = "As a power user,\nI want to browse my past calculations,\nSo that I can see what I did.\n\nOriginal acceptance criteria:\n**Given** History entries\n**When** I open the drawer (Alt+H or the top-bar icon)\n**Then** entries are listed newest first, 20 per page, with page controls when there are more than 20\n\n**Given** no entries\n**When** I open the drawer\n**Then** it shows \"No calculations yet. Results you evaluate will show up here.\"\n**And** rows are 48 px high, the drawer traps focus while open, and Escape closes it"
 verify = "entries are listed newest first, 20 per page, with page controls when there are more than 20"
 covers = ["R4"]
-after = []
+after = [3]
 hitl = false
 risk = "low"
 v6_key = "5-4-history-drawer-with-pages"
 
 [[entry]]
 id = 5
+phase = 3
 type = "story"
 title = "Search history"
 description = "As a power user,\nI want to search my history,\nSo that I can find a specific calculation quickly.\n\nOriginal acceptance criteria:\n**Given** entries including `84.50*1.18/4`\n**When** I search `1.18`\n**Then** only entries whose expression or result contains `1.18` are listed\n\n**Given** a search with no matches\n**When** it runs\n**Then** the drawer shows \"No matches for “x”.\"\n**And** clearing the search restores the full list"
 verify = "only entries whose expression or result contains 1.18 are listed"
 covers = ["R5"]
-after = []
+after = [4]
 hitl = false
 risk = "low"
 v6_key = "5-5-search-history"
 
 [[entry]]
 id = 6
+phase = 3
 type = "story"
 title = "Recall an earlier calculation"
 description = "As a power user,\nI want to bring an old expression back to the display,\nSo that I can reuse or edit it.\n\nOriginal acceptance criteria:\n**Given** a History row\n**When** I click it or press Enter on it\n**Then** its expression loads into the display and the drawer closes\n\n**Given** a History row\n**When** I choose \"Use result\"\n**Then** its result loads into the current entry\n**And** both actions work from the keyboard"
 verify = "its expression loads into the display and the drawer closes"
 covers = ["R6"]
-after = []
+after = [4]
 hitl = false
 risk = "low"
 v6_key = "5-6-recall-an-earlier-calculation"
 
 [[entry]]
 id = 7
+phase = 3
 type = "story"
 title = "Delete one entry or clear all"
 description = "As a power user,\nI want to remove entries,\nSo that my history stays tidy and private.\n\nOriginal acceptance criteria:\n**Given** a History row\n**When** I press its delete button\n**Then** only that entry is removed, and the button's accessible name includes the expression\n\n**Given** the drawer\n**When** I choose Clear all\n**Then** a confirmation asks \"Delete all history? This can't be undone.\" with \"Delete all\" and \"Keep\"\n**And** choosing \"Delete all\" empties the history and \"Keep\" leaves it unchanged"
 verify = "only that entry is removed, and the button's accessible name includes the expression"
 covers = ["R7"]
-after = []
+after = [4]
 hitl = false
 risk = "low"
 v6_key = "5-7-delete-one-entry-or-clear-all"

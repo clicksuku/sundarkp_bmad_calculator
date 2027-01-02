@@ -1,49 +1,55 @@
 [[epic]]
 id = 1
 slug = "epic-basic-calculator"
+phase = 1
 title = "Basic Calculator"
-description = "A user opens CalcHub and does everyday arithmetic with exact decimal results, from the keypad or the keyboard, in a colorful Simple view. Includes project scaffolding (Gradle backend, Vite frontend, API contract, Docker Compose, CI skeleton) as the first story."
+description = "A user opens CalcHub and does everyday arithmetic with exact decimal results from a keypad, then adds keyboard operation, editing controls, and accessible feedback in later delivery phases. Phase I builds the local backend, frontend, API contract, exact arithmetic engine, and recoverable errors."
 covers = ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R35", "R37", "R38", "R39", "R40", "R41"]
-
 [[epic]]
 id = 2
 slug = "epic-expressions-scientific-functions"
+phase = 2
 title = "Expressions & Scientific Functions"
 description = "A user types full expressions with parentheses and operator precedence, uses scientific functions and constants with a DEG/RAD/GRAD toggle, and sees the exact position of any syntax error."
 covers = ["R9", "R10", "R11", "R12", "R13", "R39"]
-
-[[epic]]
-id = 3
-slug = "epic-pipeline-trace-visualizer"
-title = "Pipeline Trace Visualizer"
-description = "A workshop learner sees how any expression is really evaluated, step by step, grouped under the BMAD phase names, beside the calculator."
-covers = ["R29", "R30", "R31", "R32", "R33", "R34", "R36", "R38", "R41"]
-after = [{ epic = 2, needs = "Expression mode must be available for trace evaluation." }]
-
+after = [{ epic = 1, needs = "Expression stories use the basic evaluation API and display." }]
 [[epic]]
 id = 4
 slug = "epic-preferences-themes"
+phase = 3
 title = "Preferences & Themes"
 description = "A user sets theme (light, dark, system), precision, default angle unit and number grouping, and they persist across visits."
 covers = ["R27", "R28", "R37"]
-
+after = [{ epic = 1, needs = "Settings use the application shell and evaluation API." }, { epic = 2, needs = "The default angle unit uses the scientific toggle." }]
 [[epic]]
 id = 5
 slug = "epic-memory-history"
+phase = 3
 title = "Memory & History"
 description = "A user stores values in memory and searches, recalls and deletes earlier calculations."
 covers = ["R14", "R15", "R16", "R17", "R18", "R19", "R20"]
-
+after = [{ epic = 1, needs = "Memory and history use completed basic calculations." }, { epic = 2, needs = "History mode follows the completed calculator and expression phase." }]
+[[epic]]
+id = 3
+slug = "epic-pipeline-trace-visualizer"
+phase = 4
+title = "Pipeline Trace Visualizer"
+description = "A workshop learner sees how any expression is really evaluated, step by step, grouped under the BMAD phase names, beside the calculator."
+covers = ["R29", "R30", "R31", "R32", "R33", "R34", "R36", "R38", "R41"]
+after = [{ epic = 1, needs = "Trace uses the completed basic calculator." }, { epic = 2, needs = "Expression mode must be available for trace evaluation." }, { epic = 4, needs = "The phase sequence places preferences before the trace." }, { epic = 5, needs = "The phase sequence places memory and history before the trace." }]
 [[epic]]
 id = 6
 slug = "epic-unit-converter"
+phase = 5
 title = "Unit Converter"
 description = "A user converts length, mass, temperature, volume and time in either direction."
 covers = ["R21", "R22", "R23"]
-
+after = [{ epic = 1, needs = "Conversion uses the backend and frontend shell." }, { epic = 3, needs = "The specialized tools phase follows the trace phase." }]
 [[epic]]
 id = 7
 slug = "epic-programmer-mode"
+phase = 5
 title = "Programmer Mode"
 description = "A developer converts between BIN, OCT, DEC and HEX and uses bitwise operations at a chosen word size."
 covers = ["R24", "R25", "R26"]
+after = [{ epic = 3, needs = "The specialized tools phase follows the trace phase." }]

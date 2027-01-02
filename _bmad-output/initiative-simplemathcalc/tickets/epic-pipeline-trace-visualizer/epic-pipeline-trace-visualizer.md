@@ -1,6 +1,7 @@
 ---
 type: epic
 title: "Pipeline Trace Visualizer"
+phase: 4
 parent: initiative-simplemathcalc
 covers: [R29, R30, R31, R32, R33, R34, R36, R38, R41]
 refined: true
@@ -18,6 +19,10 @@ companions:
 ## Description
 
 A workshop learner sees how any expression is really evaluated, step by step, grouped under the BMAD phase names, beside the calculator.
+
+## Delivery phase
+
+Phase 4 of the owner-directed release sequence in `initiative-simplemathcalc.md`. This epic is not eligible before its phase gate opens.
 
 ## Outcome
 

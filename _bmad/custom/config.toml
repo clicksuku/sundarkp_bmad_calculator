@@ -6,5 +6,13 @@
 # [agents.bmad-agent-pm]
 # description = "Prefers short, bulleted PRDs over narrative drafts."
 
+[core]
+active_initiative = "initiative-simplemathcalc"
+
+[modules.bmm]
+planning_artifacts = "{project-root}/_bmad-output/initiative-simplemathcalc"
+implementation_artifacts = "{project-root}/_bmad-output/initiative-simplemathcalc"
+project_knowledge = "{project-root}/_bmad-output/initiative-simplemathcalc"
+
 [modules.core-tools]
 design_system = "{project-root}/_bmad-output/initiative-simplemathcalc/ux-simpleMathcalc-2026-10-21/DESIGN.md"
