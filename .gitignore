@@ -42,10 +42,12 @@ playwright-report/
 *.class
 *.jar
 !backend/gradle/wrapper/gradle-wrapper.jar
+!code/backend/gradle/wrapper/gradle-wrapper.jar
 *.war
 *.ear
 .gradle/
 backend/build/
+code/backend/build/
 hs_err_pid*
 replay_pid*
 

@@ -164,7 +164,7 @@ def set_phase(project, phase, **changes):
 
 def generated_path(relative: str) -> bool:
     """Return whether a checkout path is dependency state or generated output."""
-    relative = relative.removeprefix("_V1/")
+    relative = relative.removeprefix("code/").removeprefix("_V1/")
     path = Path(relative)
     if any(part in {"node_modules", ".vite", ".vitest-cache", "__pycache__"} for part in path.parts):
         return True
@@ -614,7 +614,7 @@ def start(project):
         raise RuntimeError(f"tmux session already exists: {name}; run `stop` before restarting.")
     if existing_state.get("phase") in ("idle", "complete"):
         save_state(project, {"phase": "idle", "active": None})
-    script = Path(__file__).resolve()
+    agents_dir = Path(__file__).resolve().parent.parent / "agents"
     roles = ("orchestrator", "requirements", "dev", "review", "status")
     for index, role in enumerate(roles):
         wrapper = {
@@ -622,7 +622,7 @@ def start(project):
             "review": "code-review.sh", "orchestrator": "sprint-orchestrator.sh",
             "status": "status-agent.sh",
         }[role]
-        cmd = [str(script.parent / wrapper), "--project-root", str(project["root"])]
+        cmd = [str(agents_dir / wrapper), "--project-root", str(project["root"])]
         if index == 0:
             pane_id = run(["tmux", "new-session", "-d", "-P", "-F", "#{pane_id}", "-s", name,
                            "-c", project["root"], shlex.join(cmd)], capture=True).stdout.strip()

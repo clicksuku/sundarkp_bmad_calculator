@@ -17,7 +17,7 @@ companions: []
 
 # Architecture Spine — CalcHub
 
-> **Checkout note (2027-01-02):** The path map below is the target for the next Phase I run. The first generated calculator was moved to `_V1/` for reference and its evidence is under `_V1/evidence/`; regeneration writes fresh backend, frontend, and API code to the root-level paths shown here.
+> **Checkout note (2027-01-02):** The path map below is the target for the next Phase I run. The first generated calculator was moved to `_V1/` for reference and its evidence is under `_V1/evidence/`; regeneration writes fresh backend, frontend, and API code under `code/` as shown here.
 
 ## Design Paradigm
 
@@ -25,11 +25,11 @@ companions: []
 
 | Layer | Location |
 | --- | --- |
-| Server module (Modulith) | `backend/src/main/java/com/bmad/calculator/<module>/` |
+| Server module (Modulith) | `code/backend/src/main/java/com/bmad/calculator/<module>/` |
 | Module published API | the module's root package (everything else is `internal`) |
-| Client feature | `frontend/src/features/<feature>/` |
-| Client shared code | `frontend/src/shared/` |
-| API contract | `api/openapi.yaml` |
+| Client feature | `code/frontend/src/features/<feature>/` |
+| Client shared code | `code/frontend/src/shared/` |
+| API contract | `code/api/openapi.yaml` |
 
 ## Invariants & Rules
 
@@ -50,7 +50,7 @@ Arrows are the only allowed compile-time dependencies. The dotted edge is an eve
 
 - **Binds:** FR-14, FR-15, FR-16..FR-20, FR-27, FR-28, NFR-8
 - **Prevents:** a second persistence path (server tables vs. browser storage) for Memory, History, Preferences.
-- **Rule:** The backend has no database and no session or identity concept in Phase I. Memory Register, History, and Preferences are persisted only in the browser, behind the `StoragePort` in `frontend/src/shared/storage/` (IndexedDB for History; localStorage for Memory and Preferences). Phase II identity swaps the adapter behind `StoragePort`; no feature code touches `indexedDB` or `localStorage` directly.
+- **Rule:** The backend has no database and no session or identity concept in Phase I. Memory Register, History, and Preferences are persisted only in the browser, behind the `StoragePort` in `code/frontend/src/shared/storage/` (IndexedDB for History; localStorage for Memory and Preferences). Phase II identity swaps the adapter behind `StoragePort`; no feature code touches `indexedDB` or `localStorage` directly.
 
 ### AD-2 — The browser never does arithmetic
 
@@ -80,7 +80,7 @@ Arrows are the only allowed compile-time dependencies. The dotted edge is an eve
 
 - **Binds:** FR-6, FR-10, FR-21, FR-29, all endpoints
 - **Prevents:** hand-written client types drifting from server behavior; inconsistent errors.
-- **Rule:** `api/openapi.yaml` (OpenAPI 3.1) is the source of truth. Server interfaces and DTOs are generated from it by Gradle; TypeScript types are generated from it by `npm run gen:api`. Hand-edits to generated code are forbidden, and CI fails if regenerated output differs from the committed contract. Every failure returns RFC 9457 `application/problem+json` with a stable string `code` (e.g. `DIVISION_BY_ZERO`, `SYNTAX_ERROR`, `DOMAIN_ERROR`, `LIMIT_EXCEEDED`) and, for syntax errors, a 1-based integer `position`. HTTP 422 for calculation errors, 400 for malformed requests.
+- **Rule:** `code/api/openapi.yaml` (OpenAPI 3.1) is the source of truth. Server interfaces and DTOs are generated from it by Gradle; TypeScript types are generated from it by `npm run gen:api`. Hand-edits to generated code are forbidden, and CI fails if regenerated output differs from the committed contract. Every failure returns RFC 9457 `application/problem+json` with a stable string `code` (e.g. `DIVISION_BY_ZERO`, `SYNTAX_ERROR`, `DOMAIN_ERROR`, `LIMIT_EXCEEDED`) and, for syntax errors, a 1-based integer `position`. HTTP 422 for calculation errors, 400 for malformed requests.
 
 ### AD-7 — Spring Modulith boundaries are enforced by test
 
@@ -92,7 +92,7 @@ Arrows are the only allowed compile-time dependencies. The dotted edge is an eve
 
 - **Binds:** FR-21..FR-23
 - **Prevents:** conversion logic with hard-coded factors.
-- **Rule:** Units live in `backend/src/main/resources/units/*.yaml` (one file per Unit Category), with factors as exact decimal strings. `conversion` does `BigDecimal` math using only that data; temperature uses an explicit offset entry. The frontend gets the unit list from `GET /api/v1/units` and has no unit knowledge of its own.
+- **Rule:** Units live in `code/backend/src/main/resources/units/*.yaml` (one file per Unit Category), with factors as exact decimal strings. `conversion` does `BigDecimal` math using only that data; temperature uses an explicit offset entry. The frontend gets the unit list from `GET /api/v1/units` and has no unit knowledge of its own.
 
 ### AD-9 — Client feature slices mirror modules; React Query for server, small store for UI
 
@@ -152,8 +152,8 @@ Deployment: `docker compose up` runs two containers, `web` (nginx serving the Vi
 
 ```text
 calchub/
-  api/openapi.yaml          # contract, source of truth
-  backend/                  # Gradle project
+  code/api/openapi.yaml          # contract, source of truth
+  code/backend/                  # Gradle project
     src/main/java/com/bmad/calculator/
       gateway/              # controllers, orchestration
       calculationengine/    # lexer, parser, planner, evaluator, modes
@@ -161,7 +161,7 @@ calchub/
       conversion/           # unit conversion
       sharedkernel/         # TraceEvent, enums, error codes
     src/main/resources/units/
-  frontend/
+  code/frontend/
     src/features/           # calculator, scientific, programmer, history, memory, conversion, preferences, trace
     src/shared/             # api client (generated), storage port, ui store
   docker-compose.yml

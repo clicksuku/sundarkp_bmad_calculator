@@ -2,7 +2,7 @@
 
 # simpleMathcalc (CalcHub)
 
-CalcHub is a modular Spring backend with a feature-sliced browser client. The first generated Phase I application is archived under `_V1/` as a reference. Phase I tickets have been reset and the next run generates fresh code into the root-level `backend/`, `frontend/`, and `api/` folders described by the architecture. The active BMad initiative and v7 ticket queue live under `_bmad-output/initiative-simplemathcalc/`.
+CalcHub is a modular Spring backend with a feature-sliced browser client. The first generated Phase I application is archived under `_V1/` as a reference. Phase I tickets generate fresh source into `code/backend/`, `code/frontend/`, and `code/api/` as described by the architecture. The active BMad initiative and v7 ticket queue live under `_bmad-output/initiative-simplemathcalc/`.
 
 ## Policy
 
@@ -20,11 +20,11 @@ CalcHub is a modular Spring backend with a feature-sliced browser client. The fi
 
 ## Running and verifying
 
-- New generated backend, from `backend/`: build with `./gradlew build`; run tests with `./gradlew test`; start with `./gradlew bootRun`. The backend listens on port 8080 by default.
-- New generated frontend, from `frontend/`: install exactly from the lockfile with `npm ci`; test with `npm test`; type-check and build with `npm run build`; start development serving with `npm run dev`.
+- New generated backend, from `code/backend/`: build with `./gradlew build`; run tests with `./gradlew test`; start with `./gradlew bootRun`. The backend listens on port 8080 by default.
+- New generated frontend, from `code/frontend/`: install exactly from the lockfile with `npm ci`; test with `npm test`; type-check and build with `npm run build`; start development serving with `npm run dev`.
 - The tmux sprint runner is documented in `tools/bmad-tmux/README.md`. It targets the lowest configured delivery phase by default. Set `BMAD_TMUX_DELIVERY_PHASE` when starting or resuming a run to choose another phase explicitly.
 - `_V1/` is the archived result of the first run. Do not edit it during a regeneration. Its historical ticket evidence is in `_V1/evidence/` and its local runbook is `_V1/README.md`.
-- Dependency, build, and cache output under either root-level `backend/` and `frontend/` or `_V1/backend/` and `_V1/frontend/` is generated state and must not enter review diffs.
+- Dependency, build, and cache output under `code/backend/`, `code/frontend/`, or the archived `_V1/` tree is generated state and must not enter review diffs.
 
 ## Conventions that differ from defaults
 

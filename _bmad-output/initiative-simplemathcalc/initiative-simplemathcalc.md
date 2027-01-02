@@ -108,5 +108,5 @@ The phases are ordered delivery gates. A later phase becomes eligible only after
 ## Notes
 
 - Phase I error recovery uses a recovery-only Clear control that appears with the error, or entry of a digit. General keypad C, CE, and backspace controls remain in Phase II story 1.6. This keeps story 1.8's recovery criterion within the Phase I editing-control boundary.
-- The first generated Phase I calculator and its evidence were archived under `_V1/` on 2027-01-02. The Phase I tickets and runner state were reset so the workflow can generate Phase I again into the root-level source folders. Later phases remain locked until that run is reviewed and its gate is opened.
+- The first generated Phase I calculator and its evidence were archived under `_V1/` on 2027-01-02. The Phase I workflow generates fresh source into `code/backend/`, `code/frontend/`, and `code/api/`. Later phases remain locked until the generated run is reviewed and its gate is opened.
 - Parked: R42 (NFR8) — Phase II data isolation is outside Phase I scope.

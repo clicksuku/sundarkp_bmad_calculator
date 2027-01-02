@@ -1,6 +1,14 @@
 # Runner reference
 
-`runner.py` is a single-checkout BMad v7 orchestrator. It never stages, commits, pushes, or opens a pull request. Runtime files live in `.git/bmad-tmux/`, so stopping tmux does not erase the current story.
+`bmad/runner.py` is a single-checkout BMad v7 orchestrator. It never stages, commits, pushes, or opens a pull request. Runtime files live in `.git/bmad-tmux/`, so stopping tmux does not erase the current story.
+
+```text
+tools/bmad-tmux/
+├── agents/        role scripts launched inside tmux panes
+├── bmad/          state machine and dry run
+├── README.md      this reference
+└── start.sh, stop.sh, resume.sh, status.sh
+```
 
 ## Roles
 
@@ -26,13 +34,13 @@ The runner saves `state.json` after every transition. A blocked state records th
 
 ## Phase gates
 
-Each ticket entry has a `phase`. BMad's ticket CLI ignores that field, so `runner.py` reads it from the TOML breakdown and adds the delivery gate. The default target is the lowest phase present. `BMAD_TMUX_DELIVERY_PHASE` can request another phase, but earlier phases must be done or dropped.
+Each ticket entry has a `phase`. BMad's ticket CLI ignores that field, so `bmad/runner.py` reads it from the TOML breakdown and adds the delivery gate. The default target is the lowest phase present. `BMAD_TMUX_DELIVERY_PHASE` can request another phase, but earlier phases must be done or dropped.
 
 `phase-complete` belongs to the runner state. BMad's native `tickets.py next` does not enforce delivery phases.
 
 ## Generated files
 
-Review diffs omit dependency, build, cache, and test output. The filter covers both root-level `backend/` and `frontend/` and their archived copies under `_V1/`. Add new generated paths to `generated_path()` in `runner.py` and to `.gitignore`.
+Review diffs omit dependency, build, cache, and test output under `code/` and the archived `_V1/` tree. Add new generated paths to `generated_path()` in `bmad/runner.py` and to `.gitignore`.
 
 ## Environment
 
@@ -47,8 +55,8 @@ The agent CLI must support `exec`, `--cd`, `--sandbox`, `--approve-for-me`, and 
 ## Verify changes to the tool
 
 ```sh
-python3 -m py_compile tools/bmad-tmux/runner.py tools/bmad-tmux/dry-run.py
-python3 tools/bmad-tmux/dry-run.py
+python3 -m py_compile tools/bmad-tmux/bmad/runner.py tools/bmad-tmux/bmad/dry-run.py
+python3 tools/bmad-tmux/bmad/dry-run.py
 ```
 
 The dry run covers success, failed Dev and Review steps, out-of-scope review edits, generated files, a missing readiness marker, and an attempted phase jump.
